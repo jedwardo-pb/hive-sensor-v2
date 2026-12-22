@@ -1,0 +1,7 @@
+# Arduino / PlatformIO build output
+build/
+build_*/
+.pio/
+*.bin
+*.elf
+*.map
