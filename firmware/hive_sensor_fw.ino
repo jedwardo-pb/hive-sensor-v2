@@ -288,7 +288,21 @@ void goDeepSleep(uint32_t minutes) {
 // ===========================================================================
 uint32_t runCycle(bool benchTx) {
   veOn();
-  delay(20);
+  Wire1.begin(PIN_SHT_SDA, PIN_SHT_SCL);
+  // The SHT3x does not ACK on I2C until its Ve rail (and the breakout's
+  // pull-ups, also powered from Ve) have settled - about 100 ms on this
+  // carrier. A fixed 20 ms wait read it too early and dropped the sensor
+  // on every field cycle (bench mode hid it by retrying for seconds).
+  // Poll both possible addresses until one answers, capped at ~300 ms.
+  for (int k = 0; k < 24; k++) {
+    Wire1.beginTransmission(0x44);
+    bool ack = (Wire1.endTransmission() == 0);
+#if CFG_SHT_TRY_0X45
+    if (!ack) { Wire1.beginTransmission(0x45); ack = (Wire1.endTransmission() == 0); }
+#endif
+    if (ack) break;
+    delay(12);
+  }
 
   float t = NAN, h = NAN;
   bool haveSht = readSht(t, h);
