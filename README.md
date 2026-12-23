@@ -76,8 +76,9 @@ every 5 s, and accepts commands: `id`, `interval`, `txpower`, `radio`,
 
 ## Related projects
 
-- A receiver / logger / dashboard that ingests these packets lives in the
-  **hive-sensor-monitor** project.
+- [hive-sensor-hardware](https://github.com/jedwardo-pb/hive-sensor-hardware) — case and PCB for this sensor
+- [hive-sensor-monitor](https://github.com/jedwardo-pb/hive-sensor-monitor) — logger, dashboard and receiver firmware that ingest these packets
+- [format-hive-devices](https://github.com/jedwardo-pb/format-hive-devices) — flash / read ID / RFID-tag provisioning station
 
 ## License
 
